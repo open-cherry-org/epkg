@@ -1,0 +1,48 @@
+#!/bin/python3
+import os;
+while True:
+    print("You are entered to epkg shell. Try 'help' to see help-list.")
+    command = input("epkg> ");
+    if (command=="help"):
+        print("""
+cherry/epkg 2025.8.07 by maldidev
+    help-list:
+     install       : try to install a package
+     rmexec        : try to remove a package executable
+     help          : show this list
+     quit          : quit from epkg loop
+     all for now :]
+
+        """);
+    elif (command=="install"):
+        author = input("Author: ");
+        pack = input("Package: ");
+        os.system(f"mkdir /tmp/{pack} && git clone --depth=1 https://github.com/{author}/{pack} /tmp/{pack}");
+        os.system(f"cd /tmp/{pack} && ls");
+        make = input("building command is: ");
+        if (make=="run.sh"):
+            os.system(f"cd /tmp/{pack} && ./run.sh && mv build/{pack} /usr/local/bin");
+        elif (make=="make.sh"):
+            os.system(f"cd /tmp/{pack} && ./make.sh");
+        elif (make=="build.sh"):
+            os.system(f"cd /tmp/{pack} && ./build.sh");
+        elif (make=="make"):
+            os.system(f"cd /tmp/{pack} && make && make install");
+        elif (make=="ball"):
+            os.system(f"cd /tmp{pack} && ./ball");
+        else:
+            os.system(make);
+    elif (command=="rmexec"):
+        remove = input("Executable to remove: ");
+        print("It will require your password.");
+        os.system(f"sudo rm /usr/bin/{remove} && sudo rm /usr/local/bin/{remove} && sudo rm /bin/{remove}");
+        print("Done.");
+    elif (command=="quit"):
+        try:
+            print();
+        except KeyboardInterrupt as e:
+            print();
+
+        break
+    
+            
